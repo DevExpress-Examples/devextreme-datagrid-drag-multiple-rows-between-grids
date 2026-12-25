@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { KeyValue } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { KeyValuePipe } from '@angular/common';
+import type { KeyValue } from '@angular/common';
 import { Task, Priority, GridDataService } from 'src/app/services/grid-data.service';
 import * as AspNetData from 'devextreme-aspnet-data-nojquery';
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -12,29 +13,30 @@ import { DxDataGridModule, DxSwitchModule } from 'devextreme-angular';
 type CellValue = Task[keyof Task] | string | undefined;
 
 @Component({
-  imports: [DxDataGridModule, DxSwitchModule],
+  imports: [DxDataGridModule, DxSwitchModule, KeyValuePipe],
   selector: 'app-root',
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  statuses: number[];
+  private readonly service = inject(GridDataService);
 
-  priorities: Priority[];
+  readonly statuses: number[];
 
-  tasksStore: CustomStore;
+  readonly priorities: Priority[];
 
-  dataSource: DataSourceOptions;
+  readonly tasksStore: CustomStore;
 
-  shouldClearSelection = false;
+  readonly dataSource: DataSourceOptions;
+
+  readonly shouldClearSelection = signal(false);
 
   updateInProgress: Boolean = false;
 
-  constructor(service: GridDataService) {
+  constructor() {
     const url = 'https://js.devexpress.com/Demos/Mvc/api/DnDBetweenGrids';
 
-    this.priorities = service.getPriorities();
+    this.priorities = this.service.getPriorities();
     this.statuses = [1, 2];
     this.tasksStore = AspNetData.createStore({
       key: 'ID',
@@ -90,7 +92,7 @@ export class AppComponent {
       this.updateInProgress = false;
 
       fromGrid.clearSelection();
-      if (!this.shouldClearSelection) {
+      if (!this.shouldClearSelection()) {
         await toGrid.selectRows(selectedRowKeys, true);
       }
     } catch {
