@@ -1,5 +1,5 @@
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import { useCallback, useState } from 'react';
 import * as AspNetData from 'devextreme-aspnet-data-nojquery';
 import Switch from 'devextreme-react/switch';
