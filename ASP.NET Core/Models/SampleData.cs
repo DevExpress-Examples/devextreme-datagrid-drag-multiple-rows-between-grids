@@ -9,6 +9,12 @@ namespace ASP_NET_Core.Models
 {
     static class SampleData
     {
+        public static readonly IEnumerable<Priority> Priorities = new[] {
+            new Priority { Id = 1, Text = "Low" },
+            new Priority { Id = 2, Text = "Normal" },
+            new Priority { Id = 3, Text = "High" },
+            new Priority { Id = 4, Text = "Urgent" }
+        };
 
         public static readonly IEnumerable<RowReorderingTask> RowReorderingTasks = new[] {
             new RowReorderingTask {

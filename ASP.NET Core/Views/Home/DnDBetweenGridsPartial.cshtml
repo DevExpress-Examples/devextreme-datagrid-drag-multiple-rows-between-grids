@@ -27,9 +27,9 @@
         columns.AddFor(m => m.Priority)
             .Width(80)
             .Lookup(lookup => lookup
-                .DataSource(new JS("priorities"))
-                .ValueExpr("id")
-                .DisplayExpr("text")
+                .DataSource(SampleData.Priorities, "Id")
+                .ValueExpr("Id")
+                .DisplayExpr("Text")
             );
 
         columns.AddFor(m => m.Status)
